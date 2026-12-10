@@ -48,6 +48,15 @@ const AllCategoryClient = ({ initialCity = null }) => {
         isVerified: searchParams.get("isVerified") || '',
     });
 
+    const [committedFilters, setCommittedFilters] = useState(() => ({
+        categoryid: searchParams.get("categoryid") || '',
+        subcategoryid: searchParams.get("subcategoryid") || '',
+        province: searchParams.get("province") || '',
+        city: initialCity || searchParams.get("city") || '',
+        ethicity: searchParams.get("ethicity") || '',
+        isVerified: searchParams.get("isVerified") || '',
+    }));
+
     const [currentPage, setCurrentPage] = useState(() => {
         const queryPage = Number(searchParams.get("page"));
         if (queryPage > 0) return queryPage;
@@ -89,7 +98,8 @@ const AllCategoryClient = ({ initialCity = null }) => {
         if (typeof window === "undefined") return;
         const params = new URLSearchParams(window.location.search);
         params.set("page", String(currentPage));
-        Object.entries(filters).forEach(([key, value]) => {
+        const stateFilters = initialCity ? committedFilters : filters;
+        Object.entries(stateFilters).forEach(([key, value]) => {
             if (value) params.set(key, value);
         });
         const query = params.toString();
@@ -126,7 +136,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
     const handleFilterChange = (field, value) => {
         setSearchError("");
         setFilters((prev) => ({ ...prev, [field]: value, }));
-        setCurrentPage(1); // ✅ MOST IMPORTANT
+        if (!initialCity) setCurrentPage(1);
     };
 
     useEffect(() => {
@@ -142,7 +152,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
 
     useEffect(() => {
         fetchFilteredPosts(currentPage);
-    }, [currentPage, filters]);
+    }, [currentPage, initialCity ? committedFilters : filters]);
 
     useEffect(() => {
         if (loading || hasRestoredScroll.current || typeof window === "undefined") return;
@@ -201,9 +211,10 @@ const AllCategoryClient = ({ initialCity = null }) => {
         router.replace(`?${params.toString()}`);
     }, [filters, currentPage]);
 
+    const displayedFilters = initialCity ? committedFilters : filters;
     const formattedFilters = {
-        ...filters,
-        city: filters.city ? formatCityForApi(filters.city) : "",
+        ...displayedFilters,
+        city: displayedFilters.city ? formatCityForApi(displayedFilters.city) : "",
     };
 
     // Fetch posts (filtered or not)
@@ -262,9 +273,10 @@ const AllCategoryClient = ({ initialCity = null }) => {
         };
 
         setFilters(cleared);
+        setCommittedFilters(cleared);
         setPost([]);
         setCurrentPage(1);
-        router.replace(initialCity ? `/female-escorts/${initialCity}` : `/search-escorts`);
+        router.replace("/");
     };
 
     const handlePageChange = (page) => {
@@ -275,7 +287,8 @@ const AllCategoryClient = ({ initialCity = null }) => {
     const getBackUrl = () => {
         const params = new URLSearchParams(searchParams.toString());
         params.set("page", String(currentPage));
-        Object.entries(filters).forEach(([key, value]) => {
+        const stateFilters = initialCity ? committedFilters : filters;
+        Object.entries(stateFilters).forEach(([key, value]) => {
             if (value) params.set(key, value);
             else params.delete(key);
         });
@@ -290,18 +303,22 @@ const AllCategoryClient = ({ initialCity = null }) => {
         return detailUrl;
     };
 
-    const citySlug = initialCity || filters.city;
+    const citySlug = displayedFilters.city;
 
     const formattedCity = citySlug
         ? citySlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
         : "";
     const activeFilterCount = [filters.ethicity, filters.isVerified].filter(Boolean).length;
-    const canShowResults = Boolean(initialCity || (filters.province && filters.city));
+    const canShowResults = Boolean(displayedFilters.city && (initialCity || (displayedFilters.province && displayedFilters.city)));
 
 
     useEffect(() => {
         if (initialCity) {
             setFilters((prev) => ({
+                ...prev,
+                city: initialCity,
+            }));
+            setCommittedFilters((prev) => ({
                 ...prev,
                 city: initialCity,
             }));
@@ -387,9 +404,11 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                             name="province"
                                             value={filters.province}
                                             onChange={(event) => {
-                                                handleFilterChange("province", event.target.value);
+                                                const provinceId = event.target.value;
+                                                handleFilterChange("province", provinceId);
                                                 handleFilterChange("city", "");
-                                                fetchCities(event.target.value);
+                                                setCity([]);
+                                                if (provinceId) fetchCities(provinceId);
                                             }}
                                         >
                                             <option value="">Select Province</option>
@@ -411,7 +430,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                             onChange={(event) => handleFilterChange("city", event.target.value)}
                                         >
                                             <option value="">Select City</option>
-                                            {initialCity && !city.some((item) => item.name === initialCity) && (
+                                            {initialCity && !filters.province && filters.city === initialCity && !city.some((item) => item.name === initialCity) && (
                                                 <option value={initialCity}>{formattedCity}</option>
                                             )}
                                             {city.map((item) => (
@@ -469,13 +488,13 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                     onClick={() => {
                                         if (!filters.province || !filters.city) {
                                             setSearchError("Please select both a province and city to search.");
-                                            setPost([]);
-                                            setTotalPages(1);
                                             return;
                                         }
 
                                         const selectedCitySlug = filters.city.toLowerCase().replace(/\s+/g, "-");
                                         setSearchError("");
+                                        setCommittedFilters(filters);
+                                        setCurrentPage(1);
                                         router.push(`/female-escorts/${selectedCitySlug}`);
                                     }}
                                 >
@@ -531,19 +550,20 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                                         <img src={val.image1} alt="Img" />
                                                     </div>
                                                     <div className="card-text listing-card-body" style={{ overflow: "hidden" }}>
-                                                        <div className="d-flex mb-2 listing-card-type">
-                                                            <h6 className="mb-0 px-2 py-1 bg-4b164c text-white rounded-1"><i className="fa-solid fa-tag me-1" aria-hidden="true"></i>Escort</h6>
+                                                        <div className="listing-card-topline">
+                                                            <div className="d-flex mb-2 listing-card-type">
+                                                                <h6 className="mb-0 px-2 py-1 bg-4b164c text-white rounded-1"><i className="fa-solid fa-tag me-1" aria-hidden="true"></i>Escort</h6>
+                                                            </div>
+                                                            <VerifiedBadge record={val} compact />
                                                         </div>
                                                         <div className="listing-name-with-badge">
                                                             <h5 className="fw-bold">{val?.name}</h5>
-                                                            <VerifiedBadge record={val} compact />
                                                         </div>
                                                         <h6 className="text-capitalize listing-card-location">
                                                             <i className="fa-solid fa-location-dot me-1"></i>
                                                             {val?.city}, {val?.provincesid?.name}
                                                         </h6>
                                                         <h6 className="listing-card-title">
-                                                            <i className="fa-solid fa-tags me-1"></i>
                                                             {val?.title}
                                                         </h6>
                                                         <span className="listing-card-age"><i className="fa-solid fa-user me-1"></i>Age {val?.age}</span>
@@ -588,12 +608,14 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                                                 <img src={val.image1} className="card-img-top" alt="..." />
                                                             </div>
                                                             <div className="card-content shadow-lg">
-                                                                <div className="listing-card-type">
+                                                                <div className="listing-card-topline">
+                                                                    <div className="listing-card-type">
                                                                     <h6 className="mb-2 px-2 py-1 bg-4b164c text-white rounded-1"><i className="fa-solid fa-tag me-1" aria-hidden="true"></i>Escort</h6>
+                                                                    </div>
+                                                                    <VerifiedBadge record={val} compact />
                                                                 </div>
                                                                 <div className="listing-name-with-badge">
                                                                     <h3 className="per-name">{val?.name}</h3>
-                                                                    <VerifiedBadge record={val} compact />
                                                                 </div>
                                                                 <h4 className="per-ethnicity">{val?.ethicity}</h4>
                                                                 <h4 className="per-age">Age : {val?.age}</h4>

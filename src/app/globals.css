@@ -9199,8 +9199,16 @@ a {
     padding: 14px 12px 10px;
   }
 
+  .category-page .categeory-card .listing-card-topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
   .category-page .categeory-card .card-text .d-flex {
-    margin: 0 0 9px !important;
+    margin: 0 !important;
   }
 
   .category-page .categeory-card .card-text .d-flex h6 {
@@ -9234,8 +9242,9 @@ a {
   .category-page .categeory-card .account-verified-badge--compact {
     flex: 0 0 auto;
     padding: 5px 8px;
-    border-color: #f2add9;
-    color: #8b1380;
+    border-color: #b9dcff;
+    background: #e4f3ff;
+    color: #1478c9;
     font-size: 10px;
     line-height: 1;
   }
@@ -9316,7 +9325,7 @@ a {
   .category-page .d-none-mobile .card-box {
     display: flex;
     align-items: stretch;
-    min-height: 280px;
+    min-height: 420px;
     padding-bottom: 0;
     overflow: visible;
   }
@@ -9336,11 +9345,8 @@ a {
     height: 100%;
     min-height: 256px;
     border-radius: 21px;
-    /* Preserve the complete uploaded portrait on desktop cards. The fixed
-       horizontal card previously used `cover`, which cropped the source
-       image whenever its aspect ratio was taller than the card slot. */
-    object-fit: contain;
-    background: #f8edf5;
+    object-fit: cover;
+    object-position: center center;
   }
 
   .category-page .d-none-mobile .card-content {
@@ -9361,24 +9367,39 @@ a {
   .category-page .d-none-mobile .card-content .listing-card-type h6 {
     display: inline-block;
     margin: 0 0 16px;
-    padding: 10px 24px !important;
+    padding: 12px 28px !important;
     border-radius: 999px !important;
-    font-size: 18px;
+    font-size: 22px;
   }
 
-  .category-page .d-none-mobile .listing-name-with-badge {
+  .category-page .d-none-mobile .listing-card-topline {
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
   }
 
-  .category-page .d-none-mobile .listing-name-with-badge .account-verified-badge {
+  .category-page .d-none-mobile .listing-card-topline .listing-card-type h6 {
+    margin-bottom: 16px;
+  }
+
+  .category-page .d-none-mobile .listing-name-with-badge {
+    justify-content: flex-start;
+  }
+
+  .category-page .d-none-mobile .listing-card-topline > .account-verified-badge {
     gap: 4px;
-    padding: 4px 7px;
+    flex: 0 0 auto;
+    padding: 12px 24px;
     border-radius: 999px;
-    border-color: #f5c7dc;
-    background: #fff0f7;
-    color: #d70c64;
-    font-size: 9px;
+    border-color: #b9dcff;
+    background: #e4f3ff;
+    color: #1478c9;
+    font-size: 20px;
+  }
+
+  .category-page .d-none-mobile .listing-card-topline > .account-verified-badge i {
+    font-size: 18px;
   }
 
   .category-page .d-none-mobile .card-content .per-name {
@@ -9390,24 +9411,31 @@ a {
   }
 
   .category-page .d-none-mobile .card-content .per-city,
-  .category-page .d-none-mobile .card-content .per-descriptn,
-  .category-page .d-none-mobile .card-content .per-ethnicity,
-  .category-page .d-none-mobile .card-content .per-age {
+  .category-page .d-none-mobile .card-content .per-descriptn {
     margin: 0 0 15px;
     color: #07142d;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 23px;
+    font-size: 28px;
     line-height: 1.2;
+  }
+
+  .category-page .d-none-mobile .card-content .per-descriptn {
+    font-weight: 700;
   }
 
   .category-page .d-none-mobile .listing-card-age {
     display: inline-flex;
-    padding: 10px 20px;
+    padding: 14px 28px;
     border-radius: 999px;
     color: #6c2586;
     background: #f9e7ff;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
+    font-size: 24px;
     font-weight: 700;
+  }
+
+  .category-page .d-none-mobile .card-content .per-ethnicity,
+  .category-page .d-none-mobile .card-content .per-age {
+    display: none;
   }
 }
