@@ -8,9 +8,11 @@ import Header from "../components/header/Header";
 import VerifiedBadge from "../components/VerifiedBadge/VerifiedBadge";
 import { useSearchParams } from 'next/navigation';
 import { apiUrl } from '../../config/api';
+import { nearbyCities, cityLabel } from '../../utils/nearbyCities';
 
 const cityNameOverrides = {
     mississauga: "Mississauga",
+    mississuaga: "Mississauga",
 };
 
 const formatCityForApi = (value = "") => {
@@ -21,6 +23,16 @@ const formatCityForApi = (value = "") => {
         .replace(/-/g, " ")
         .trim()
         .replace(/\b\w/g, (c) => c.toUpperCase());
+};
+
+const formatCityLabel = (value = "") => (value.toLowerCase().trim() === "mississuaga" ? "Mississauga" : value)
+    .replace(/-/g, " ")
+    .trim()
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+
+const toCitySlug = (value = "") => {
+    const slug = value.toLowerCase().trim().replace(/\s+/g, "-");
+    return slug === "mississuaga" ? "mississauga" : slug;
 };
 
 const AllCategoryClient = ({ initialCity = null }) => {
@@ -280,8 +292,15 @@ const AllCategoryClient = ({ initialCity = null }) => {
     };
 
     const handlePageChange = (page) => {
-        scrollToTop();
         setCurrentPage(page);
+        // Scroll after React has rendered the new page as well; otherwise the
+        // browser can restore the previous scroll position during the update.
+        if (typeof window !== "undefined") {
+            window.requestAnimationFrame(() => {
+                window.scrollTo({ top: 0, behavior: "auto" });
+                window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+            });
+        }
     };
 
     const getBackUrl = () => {
@@ -298,7 +317,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
     };
 
     const getListingHref = (val) => {
-        const citySlug = val?.city?.toLowerCase().replace(/\s+/g, "-");
+        const citySlug = toCitySlug(val?.city || "");
         const detailUrl = `/female-escorts/${citySlug}/${val?.slug}`;
         return detailUrl;
     };
@@ -389,6 +408,16 @@ const AllCategoryClient = ({ initialCity = null }) => {
                             <h1 style={{ fontSize: "32px", fontWeight: "700", color: "#4b164c" }}>
                                 Female Escorts in {formattedCity}
                             </h1>
+                            {nearbyCities(citySlug).length > 0 && (
+                                <nav className="nearby-city-links" aria-label="Nearby cities">
+                                    <span>Nearby cities:</span>
+                                    {nearbyCities(citySlug).map((nearbyCity) => (
+                                        <Link key={nearbyCity} href={`/female-escorts/${nearbyCity}`}>
+                                            {cityLabel(nearbyCity)}
+                                        </Link>
+                                    ))}
+                                </nav>
+                            )}
                         </div>
                     )}
 
@@ -434,7 +463,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                                 <option value={initialCity}>{formattedCity}</option>
                                             )}
                                             {city.map((item) => (
-                                                <option key={item._id || item.name} value={item.name}>{item.name}</option>
+                                                <option key={item._id || item.name} value={item.name}>{formatCityLabel(item.name)}</option>
                                             ))}
                                         </select>
                                         <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
@@ -491,7 +520,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                             return;
                                         }
 
-                                        const selectedCitySlug = filters.city.toLowerCase().replace(/\s+/g, "-");
+                                        const selectedCitySlug = toCitySlug(filters.city);
                                         setSearchError("");
                                         setCommittedFilters(filters);
                                         setCurrentPage(1);
@@ -547,7 +576,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                                     className={`categeory-card ${val.highlight ? "highlight-box" : ""}`}
                                                 >
                                                     <div className="img-box">
-                                                        <img src={val.image1} alt="Img" />
+                                                        <img src={val.image1} alt="Img" loading="lazy" decoding="async" />
                                                     </div>
                                                     <div className="card-text listing-card-body" style={{ overflow: "hidden" }}>
                                                         <div className="listing-card-topline">
@@ -605,7 +634,7 @@ const AllCategoryClient = ({ initialCity = null }) => {
                                                     <div className={`card mb-4 ${val.highlight ? "highlight-box" : ""}`}>
                                                         <div className="card-box">
                                                             <div className="card-img">
-                                                                <img src={val.image1} className="card-img-top" alt="..." />
+                                                                <img src={val.image1} className="card-img-top" alt={val?.name || "Escort listing"} loading="lazy" decoding="async" />
                                                             </div>
                                                             <div className="card-content shadow-lg">
                                                                 <div className="listing-card-topline">

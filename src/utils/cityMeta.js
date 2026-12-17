@@ -7,9 +7,9 @@ export const cityMeta = {
     "title": "Female Escorts in Lethbridge",
     "description": "Browse Pinkspot’s female escort ads in Lethbridge"
   },
-  "medecine-hat": {
-    "title": "Female Escorts in Medecine Hat",
-    "description": "Browse Pinkspot’s female escort ads in Medecine Hat"
+  "medicine-hat": {
+    "title": "Female Escorts in Medicine Hat",
+    "description": "Browse Pinkspot’s female escort ads in Medicine Hat"
   },
   "airdrie": {
     "title": "Female Escorts in Airdrie",
@@ -63,9 +63,9 @@ export const cityMeta = {
     "title": "Female Escorts in Fort Mcmurray",
     "description": "Browse Pinkspot’s female escort ads in Fort Mcmurray"
   },
-  "grand-prairie": {
-    "title": "Female Escorts in Grand Prairie",
-    "description": "Browse Pinkspot’s female escort ads in Grand Prairie"
+  "grande-prairie": {
+    "title": "Female Escorts in Grande Prairie",
+    "description": "Browse Pinkspot’s female escort ads in Grande Prairie"
   },
   "winnipeg": {
     "title": "Female Escorts in Winnipeg",
@@ -147,9 +147,9 @@ export const cityMeta = {
     "title": "Female Escorts in Iqaluit",
     "description": "Browse Pinkspot’s female escort ads in Iqaluit"
   },
-  "nunuvut---other-areas": {
-    "title": "Female Escorts in Nunuvut - Other Areas",
-    "description": "Browse Pinkspot’s female escort ads in Nunuvut - Other Areas"
+  "nunavut---other-areas": {
+    "title": "Female Escorts in Nunavut - Other Areas",
+    "description": "Browse Pinkspot’s female escort ads in Nunavut - Other Areas"
   },
   "brampton": {
     "title": "Female Escorts in Brampton",
@@ -163,9 +163,9 @@ export const cityMeta = {
     "title": "Female Escorts in Durham Region",
     "description": "Browse Pinkspot’s female escort ads in Durham Region"
   },
-  "mississuaga": {
-    "title": "Female Escorts in Mississuaga",
-    "description": "Browse Pinkspot’s female escort ads in Mississuaga"
+  "mississauga": {
+    "title": "Female Escorts in Mississauga",
+    "description": "Browse Pinkspot’s female escort ads in Mississauga"
   },
   "oakville": {
     "title": "Female Escorts in Oakville",
@@ -183,9 +183,9 @@ export const cityMeta = {
     "title": "Female Escorts in Hamilton",
     "description": "Browse Pinkspot’s female escort ads in Hamilton"
   },
-  "niagra-region": {
-    "title": "Female Escorts in Niagra Region",
-    "description": "Browse Pinkspot’s female escort ads in Niagra Region"
+  "niagara-region": {
+    "title": "Female Escorts in Niagara Region",
+    "description": "Browse Pinkspot’s female escort ads in Niagara Region"
   },
   "brantford-woodstock": {
     "title": "Female Escorts in Brantford-Woodstock",
@@ -207,13 +207,13 @@ export const cityMeta = {
     "title": "Female Escorts in Peterborough",
     "description": "Browse Pinkspot’s female escort ads in Peterborough"
   },
-  "orilla": {
-    "title": "Female Escorts in Orilla",
-    "description": "Browse Pinkspot’s female escort ads in Orilla"
+  "orillia": {
+    "title": "Female Escorts in Orillia",
+    "description": "Browse Pinkspot’s female escort ads in Orillia"
   },
-  "kitchner": {
-    "title": "Female Escorts in Kitchner",
-    "description": "Browse Pinkspot’s female escort ads in Kitchner"
+  "kitchener": {
+    "title": "Female Escorts in Kitchener",
+    "description": "Browse Pinkspot’s female escort ads in Kitchener"
   },
   "london": {
     "title": "Female Escorts in London",
@@ -580,12 +580,12 @@ export const cityMeta = {
     "description": "Browse Pinkspot’s female escort ads in Vancouver"
   },
   "surrey": {
-    "title": "Female Escorts in surrey",
-    "description": "Browse Pinkspot’s female escort ads in surrey"
+    "title": "Female Escorts in Surrey",
+    "description": "Browse Pinkspot’s female escort ads in Surrey"
   },
   "burnaby": {
-    "title": "Female Escorts in burnaby",
-    "description": "Browse Pinkspot’s female escort ads in burnaby"
+    "title": "Female Escorts in Burnaby",
+    "description": "Browse Pinkspot’s female escort ads in Burnaby"
   },
   "richmond": {
     "title": "Female Escorts in richmond",

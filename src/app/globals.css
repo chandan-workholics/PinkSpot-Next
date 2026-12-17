@@ -1449,6 +1449,53 @@ a {
 
 }
 
+.category-page h1 {
+  margin-bottom: 12px;
+  font-size: 28px !important;
+  text-align: left;
+}
+
+.nearby-city-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.nearby-city-links > span {
+  color: #4b164c;
+  font-weight: 700;
+}
+
+.nearby-city-links a {
+  padding: 6px 12px;
+  border: 1px solid #f2add9;
+  border-radius: 999px;
+  color: #d70c64;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nearby-city-links a:hover {
+  color: #fff;
+  background: #d70c64;
+}
+
+@media (max-width: 767px) {
+  .category-page h1 {
+    font-size: 24px !important;
+  }
+
+  .nearby-city-links {
+    gap: 6px;
+  }
+}
+
 /* category-Page - End */
 
 /* Login-Page - Start */
@@ -5926,6 +5973,12 @@ a {
   padding-right: 28px;
   font-size: 18px;
   color: #1b1b1f;
+  color-scheme: light;
+}
+
+.pink-search select option {
+  color: #1b1b1f;
+  background: #ffffff;
 }
 
 .pink-search button,

@@ -220,6 +220,21 @@ const UserProfile = () => {
         }
     };
 
+    const handleRepost = async (postId) => {
+        if (!userid) return alert("Please login again.");
+        if (!window.confirm("Repost this ad for $19.99?")) return;
+        const idempotencyKey = window.crypto?.randomUUID?.() || `${postId}-${Date.now()}`;
+        const response = await callAPI.post("/postad/repostpostad", { postId }, {
+            headers: { "Idempotency-Key": idempotencyKey },
+        });
+        if (response?.status === 201) {
+            alert("Ad reposted successfully.");
+            getMyProfile();
+        } else {
+            alert(response?.message || response?.data?.error || "Unable to repost this ad.");
+        }
+    };
+
 
     return (
         <>
@@ -450,6 +465,12 @@ const UserProfile = () => {
                                                                             onClick={() => confirmDelete(profile?._id)}
                                                                         >
                                                                             Delete Post
+                                                                        </button>
+                                                                        <button
+                                                                            className="btn bg-ffdef7 text-4b164c rounded-pill shadow ms-2"
+                                                                            onClick={() => handleRepost(profile?._id)}
+                                                                        >
+                                                                            Repost Ad ($19.99)
                                                                         </button>
                                                                     </div>
 

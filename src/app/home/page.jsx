@@ -79,6 +79,11 @@ const popularCities = [
   "Sarnia", "Montreal", "Calgary",
 ];
 
+const formatCityLabel = (value = "") => (value.toLowerCase().trim() === "mississuaga" ? "Mississauga" : value)
+  .replace(/-/g, " ")
+  .trim()
+  .replace(/\b\w/g, (character) => character.toUpperCase());
+
 const faqs = [
   {
     question: "How do I post an ad on Pinkspot?",
@@ -108,9 +113,14 @@ const faqs = [
 
 const citySlugOverrides = {
   Mississauga: "mississauga",
+  Mississuaga: "mississauga",
 };
 
-const slugify = (value) => citySlugOverrides[value] || value?.toLowerCase().trim().replace(/\s+/g, "-");
+const slugify = (value = "") => {
+  const normalized = value.toLowerCase().trim();
+  if (normalized === "mississuaga") return "mississauga";
+  return citySlugOverrides[value] || normalized.replace(/\s+/g, "-");
+};
 
 export default function HomePage() {
   const router = useRouter();
@@ -127,8 +137,9 @@ export default function HomePage() {
       try {
         interceptor();
         const response = await callAPI.post("/postad/getallpostad_sort_desc", {
-          limit: "15",
-          verifiedOnly: true,
+          // The homepage carousel is for recent active ads, not only verified
+          // profiles. Verification remains visible as a badge when applicable.
+          limithomepage: 6,
         });
         setPosts(Array.isArray(response?.data?.data) ? response.data.data : []);
       } catch (error) {
@@ -253,7 +264,7 @@ export default function HomePage() {
                     >
                       <option value="">Select City</option>
                       {city.map((item) => (
-                        <option key={item._id || item.name} value={item.name}>{item.name}</option>
+                        <option key={item._id || item.name} value={item.name}>{formatCityLabel(item.name)}</option>
                       ))}
                     </select>
                   </label>

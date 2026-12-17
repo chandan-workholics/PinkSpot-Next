@@ -133,7 +133,36 @@ const nextConfig = {
     ],
   },
   output: "standalone",
- trailingSlash: false,
+  trailingSlash: false,
+  async redirects() {
+    return [
+      "medecine-hat|medicine-hat",
+      "mississuaga|mississauga",
+      "niagra-region|niagara-region",
+      "orilla|orillia",
+      "kitchner|kitchener",
+      "nunuvut|nunavut",
+      "grand-prairie|grande-prairie",
+      "saint-basille-le-grand|saint-basile-le-grand",
+      "sainte---marie|sainte-marie",
+      "saint---jean-sur--richelieu|saint-jean-sur-richelieu",
+    ].map((pair) => {
+      const [from, destination] = pair.split("|");
+      return { source: `/female-escorts/${from}`, destination: `/female-escorts/${destination}`, statusCode: 301 };
+    });
+  },
+  async headers() {
+    return [
+      {
+        source: "/_next/static/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   webpack: (config, { isServer }) => {
     config.cache = false;
     if (isServer && config.output) {

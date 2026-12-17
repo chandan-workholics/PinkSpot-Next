@@ -9,6 +9,7 @@ export const interceptor = () => {
             const token = sessionStorage.getItem("token");
 
             config.headers = {
+                ...(config.headers || {}),
                 Accept: "application/json",
                 ...(token && { Authorization: `Bearer ${token}` }),
             };
@@ -29,9 +30,9 @@ const callAPI = {
         }
     },
 
-    post: async (url, data) => {
+    post: async (url, data, config = {}) => {
         try {
-            const response = await axiosApiInstance.post(url, data);
+            const response = await axiosApiInstance.post(url, data, config);
             return response;
         } catch (error) {
             return callAPI.catchError(error);
